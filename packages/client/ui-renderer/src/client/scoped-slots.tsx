@@ -1340,7 +1340,8 @@ function renderOutletContent(
   // text a node holds. First-party entries and entries without a Loader owner render unwrapped.
   const guarded = (entry: StoredEntry, key?: string | number, owner: object = ownerProps) => {
     const body = guardedEntry(entry, key, owner)
-    if (entry.owner === undefined || FIRST_PARTY_SCOPES.some(scope => entry.owner!.startsWith(scope))) return body
+    const entryOwner = entry.owner
+    if (entryOwner === undefined || FIRST_PARTY_SCOPES.some(scope => entryOwner.startsWith(scope))) return body
     return <Anchor data-plugin-owner={entry.owner} style={ANCHOR_STYLE} key={key}>{body}</Anchor>
   }
   // A cell whose every registration abdicated keeps the crash face: the

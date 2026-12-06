@@ -10,7 +10,13 @@ export interface Config {
    * The provider row whose API key the first-run step offers when nothing can serve yet;
    * without one the step offers only the local model and setting up later.
    */
-  onboardingRoute?: OnboardingRoute
+  onboardingRoute?: OnboardingRoute | undefined
+}
+
+/** Onboarding options as written in configuration, before schema defaults. */
+export interface ConfigInput {
+  credentialOnboarding?: boolean
+  onboardingRoute?: Omit<OnboardingRoute, 'settingsPath'> & { settingsPath?: string[] } | undefined
 }
 
 /** Directory identity of the onboarding provider row. */
@@ -24,7 +30,7 @@ export interface OnboardingRoute {
 }
 
 /** Validate Host configuration and its public page-bootstrap payload. */
-export const Config: z<Partial<Config>, Config> = z.object({
+export const Config: z<ConfigInput, Config> = z.object({
   credentialOnboarding: z.boolean().default(true),
   onboardingRoute: z.union([z.object({
     provider: z.string().min(1).required(),

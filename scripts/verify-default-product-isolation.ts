@@ -302,7 +302,8 @@ export function verifyDefaultProductIsolation(root: string): ProductIsolationRes
         dependency(name, range, pkg, `${manifest.name} ${section}`)
       }
     }
-    for (const file of manifest.codeAio?.bundle === undefined ? [] : bundlePatchPaths(pkg.directory, manifest.codeAio.bundle)) scanConfig(file)
+    const bundle = manifest.codeAio?.bundle
+    for (const file of bundle === undefined ? [] : bundlePatchPaths(pkg.directory, bundle)) scanConfig(file)
     for (const tree of manifest.codeAio?.configTrees ?? []) {
       const treePath = resolve(pkg.directory, tree.path)
       const files = existsSync(treePath) && statSync(treePath).isDirectory()

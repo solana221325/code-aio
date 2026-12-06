@@ -74,7 +74,8 @@ async function fixture() {
   `)
   function run(resource?: string, extra: NodeJS.ProcessEnv = {}, args: string[] = []) {
     const child = spawn(process.execPath, [bootstrap, ...args], {
-      env: { ...process.env, CODE_AIO_RESOURCE_CACHE: cache, CODE_AIO_RUNTIME_DOWNLOAD: resource, CODE_AIO_BUNDLED_PRIMARY_RUNTIME: undefined,
+      env: { ...process.env, CODE_AIO_RESOURCE_CACHE: cache, CODE_AIO_RUNTIME_DOWNLOAD: resource,
+        CODE_AIO_BUNDLED_PRIMARY_RUNTIME: undefined,
         CODE_AIO_PRIMARY_RUNTIME: undefined, CODE_AIO_OFFICE_SIDECAR: undefined, CODE_AIO_BUNDLED_OFFICE_CLI: undefined, ...extra },
       stdio: ['pipe', 'pipe', 'pipe'],
     })

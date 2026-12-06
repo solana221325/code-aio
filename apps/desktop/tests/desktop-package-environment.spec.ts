@@ -249,10 +249,12 @@ describe('Desktop local packaging configuration', () => {
       validateDesktopPackageEnvironment(RELEASE, WINDOWS)
     }).toThrow(/CODE_AIO_DESKTOP_WINDOWS_CER_FILE/u)
     expect(() => {
-      validateDesktopPackageEnvironment({ ...POLICY, CODE_AIO_DESKTOP_APP_ID: RELEASE.CODE_AIO_DESKTOP_APP_ID }, WINDOWS, { unsigned: true })
+      validateDesktopPackageEnvironment(
+        { ...POLICY, CODE_AIO_DESKTOP_APP_ID: RELEASE.CODE_AIO_DESKTOP_APP_ID }, WINDOWS, { unsigned: true })
     }).not.toThrow()
     expect(() => {
-      validateDesktopPackageEnvironment({ ...POLICY, CODE_AIO_DESKTOP_APP_ID: RELEASE.CODE_AIO_DESKTOP_APP_ID }, WINDOWS, { prepareOnly: true })
+      validateDesktopPackageEnvironment(
+        { ...POLICY, CODE_AIO_DESKTOP_APP_ID: RELEASE.CODE_AIO_DESKTOP_APP_ID }, WINDOWS, { prepareOnly: true })
     }).not.toThrow()
   })
 

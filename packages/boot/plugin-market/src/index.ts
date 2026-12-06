@@ -523,7 +523,8 @@ function installationOf(name: string, version: string, bundles: readonly BundleI
 function compatibilityOf(
   name: string, version: MarketVersion, exemptions: Readonly<Record<string, readonly string[]>>, runtimeVersion: string,
 ): MarketCompatibility {
-  const manifest = { name, version: version.version, ...version.engines.codeAio === undefined ? {} : { engines: { codeAio: version.engines.codeAio } } }
+  const engines = version.engines.codeAio === undefined ? {} : { engines: { codeAio: version.engines.codeAio } }
+  const manifest = { name, version: version.version, ...engines }
   const issue = evaluatePluginCompatibility(manifest, exemptions, runtimeVersion)
   if (issue === undefined) return { compatible: true }
   return { compatible: false, runtimeVersion: issue.runtimeVersion, requirements: issue.requirements, exempted: issue.exempted }

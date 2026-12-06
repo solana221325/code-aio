@@ -380,7 +380,8 @@ describe('release families', () => {
     // would order this, and the traversal drops the install edge instead. That
     // order would publish charlie before the alpha it installs, so it is refused
     // here rather than published.
-    expect(() => { codeAio.publishOrder(members) }).toThrow(/no publish order honours @code-aio\/code-aio-charlie -> @code-aio\/code-aio-alpha/)
+    expect(() => { codeAio.publishOrder(members) })
+      .toThrow(/no publish order honours @code-aio\/code-aio-charlie -> @code-aio\/code-aio-alpha/)
   })
 
   it('ignores devDependencies when ordering', () => {

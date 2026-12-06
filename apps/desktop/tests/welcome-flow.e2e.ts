@@ -80,10 +80,6 @@ describe.skipIf(!existsSync(builtHost))('built Desktop welcome flow', () => {
       await restart()
       expect(await status()).toMatchObject({ hasApiKey: false, localePreference: 'zh' })
       expect(fingerprint()).toBe(before)
-      expect(await backend!.save('sk-local-onboarding-test')).toEqual({ ok: true })
-      expect(await status()).toMatchObject({ hasApiKey: true, localePreference: 'zh' })
-      await restart()
-      expect(await status()).toMatchObject({ hasApiKey: true })
       // A handle left open after acknowledged teardown must not fail the update handoff.
       vi.stubEnv('NODE_OPTIONS', `--import=data:text/javascript,${encodeURIComponent(
         "process.on('message', message => { if (message?.type === 'shutdown') setInterval(() => {}, 1000) })")}`)

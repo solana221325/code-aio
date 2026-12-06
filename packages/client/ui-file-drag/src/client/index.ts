@@ -29,7 +29,8 @@ export const inject = ['slots', 'locale']
 
 /** @param ctx - client plugin context carrying slots and locale. */
 export function apply(ctx: Context): void {
-  const bridge = (globalThis as typeof globalThis & { codeAioDesktop?: { protocolVersion: number; fileDrag?: DesktopFileDrag } }).codeAioDesktop
+  type DesktopGlobal = typeof globalThis & { codeAioDesktop?: { protocolVersion: number; fileDrag?: DesktopFileDrag } }
+  const bridge = (globalThis as DesktopGlobal).codeAioDesktop
   const desktop = bridge?.protocolVersion === 1 ? bridge.fileDrag : undefined
   const failure = createSnapshotStore<FileDragFailure | null>(null)
   const t = ctx.locale.bind('fileDrag')

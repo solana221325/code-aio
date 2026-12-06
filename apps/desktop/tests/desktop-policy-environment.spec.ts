@@ -39,7 +39,9 @@ it.each(['{', 'null', '[]', '{"origin":"https://old.example.com"}', '{"authentic
 it.each([undefined, '[]', '["http://login.example.com"]', '["https://login.example.com/path"]',
   '["https://user:secret@login.example.com"]'])('rejects missing or invalid test login origins %s', (value) => {
   const settings = value === undefined ? {} : { allowedAuthOrigins: JSON.parse(value) as unknown }
-  expect(() => resolveDesktopPolicyEnvironment({ ...origins, CODE_AIO_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify(settings) })).toThrow()
+  expect(() => resolveDesktopPolicyEnvironment({
+    ...origins, CODE_AIO_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify(settings),
+  })).toThrow()
 })
 
 it('rejects login origins in production', () => {

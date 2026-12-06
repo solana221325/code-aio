@@ -116,9 +116,6 @@
       "path": "../../document/office-to-pdf"
     },
     {
-      "path": "../account-controller"
-    },
-    {
       "path": "../../web/web"
     }
   ]
