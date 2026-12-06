@@ -53,9 +53,8 @@ describe('code-aio-base bundle', () => {
     })
     expect(rows.filter(row => row.id === 'subagent-codex')).toHaveLength(0)
     expect(rows.filter(row => row.id === 'subagent-claude-code')).toHaveLength(0)
-    // Search and fetch prefer Gateway while signed in, else keyless Exa and local HTTP;
-    // the account seam and default model are Gateway.
-    expect(rows.find(row => row.id === 'web')?.config).toEqual({ searchProvider: ['gateway', 'exa'], fetchProvider: ['gateway', 'http'] })
+    // Search uses keyless Exa and fetch uses local HTTP; no cloud account ships.
+    expect(rows.find(row => row.id === 'web')?.config).toEqual({ searchProvider: ['exa'], fetchProvider: ['http'] })
     expect(rows.find(row => row.id === 'web-search')).toMatchObject({ name: '@code-aio/code-aio-web-search' })
     expect(manifest.dependencies).toHaveProperty('@code-aio/code-aio-web-search')
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
